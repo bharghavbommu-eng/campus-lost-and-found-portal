@@ -12,14 +12,14 @@ Responsive campus lost-and-found app using HTML/CSS/JavaScript, Node.js, Express
 - Similar-report warning, responsive UI, validation, Helmet, rate limiting and REST API.
 
 ## Requirements
-Node.js 20+, npm and MongoDB Atlas. Database: `lostfound`; collections: `users`, `items`, `claims`. Existing user documents are not deleted by the seed script.
+Node.js 20+, npm and MongoDB Atlas. Database: `campus_lost_found`; collections: `users`, `items`, `claims`. Existing user documents are not deleted by the seed script.
 
 ## Local setup
 1. Clone: `git clone https://github.com/bharghavbommu-eng/campus-lost-and-found-portal.git`
 2. `cd campus-lost-and-found-portal`
 3. `npm install`
 4. Copy `.env.example` to `.env`.
-5. Set `MONGODB_URI` to the Atlas connection string for database `lostfound`.
+5. Set `MONGODB_URI` to the Atlas connection string for database `campus_lost_found`.
 6. Set a random `JWT_SECRET`; configure `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD`.
 7. Run `npm run seed` to create the admin (if not already present) and insert 12 sample listings. The seed is idempotent and does not delete user data.
 8. Run `npm run dev` or `npm start`; open http://localhost:3000.
