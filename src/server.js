@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express=require("express"),mongoose=require("mongoose"),bcrypt=require("bcryptjs"),jwt=require("jsonwebtoken"),cookieParser=require("cookie-parser"),helmet=require("helmet"),rateLimit=require("express-rate-limit"),path=require("path");
 const app=express();
-app.use(helmet({crossOriginResourcePolicy:{policy:"same-site"}}));app.use(express.json({limit:"1mb"}));app.use(cookieParser());
+app.use(helmet({contentSecurityPolicy:false,crossOriginResourcePolicy:{policy:"same-site"}}));app.use(express.json({limit:"1mb"}));app.use(cookieParser());
 app.use("/api",rateLimit({windowMs:900000,limit:200,standardHeaders:"draft-7",legacyHeaders:false}));
 const User=mongoose.model("User",new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:80},email:{type:String,required:true,unique:true,lowercase:true,trim:true},passwordHash:{type:String,required:true,select:false},role:{type:String,enum:["user","admin"],default:"user"},createdAt:{type:Date,default:Date.now}},{collection:"users"}));
 const Item=mongoose.model("Item",new mongoose.Schema({title:{type:String,required:true,trim:true,maxlength:100},category:{type:String,required:true,enum:["Electronics","ID & Cards","Books & Notes","Clothing","Accessories","Keys","Bags","Other"]},description:{type:String,required:true,maxlength:1000},location:{type:String,required:true,maxlength:120},building:{type:String,default:""},itemDate:{type:Date,required:true},itemType:{type:String,enum:["lost","found"],required:true},imageUrl:{type:String,default:""},status:{type:String,enum:["open","claimed","resolved"],default:"open"},owner:{type:mongoose.Schema.Types.ObjectId,ref:"User",required:true},isDemo:{type:Boolean,default:false}},{timestamps:true,collection:"items"}));
