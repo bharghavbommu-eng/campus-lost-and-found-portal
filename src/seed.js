@@ -1,0 +1,1 @@
+require("dotenv").config();const mongoose=require("mongoose"),bcrypt=require("bcryptjs");const User=require("./server").User;
